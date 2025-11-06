@@ -1,0 +1,25 @@
+features :
+
+000 – Addition (A + B)
+Performs 4-bit addition using a carry-lookahead adder. Generates a short carry_out pulse on overflow.
+
+001 – Subtraction (A - B)
+Performs 4-bit subtraction using two’s complement logic. Borrow is shown as a short carry_out pulse.
+
+010 – Multiplication (A × B)
+Implements a 4x4 combinational multiplier with partial product addition. Returns full 8-bit product.
+
+011 – Division (A ÷ B)
+Performs unsigned 4-bit division. Returns quotient in result, handles divide-by-zero gracefully by setting result to 0.
+
+100 – Logical Operations
+Performs AND, OR, XOR, NOR, NAND, or XNOR operations depending on opcode bits. Used for bitwise logic checks.
+
+101 – Shift Operation
+Performs left or right shifts of A based on shdir (direction) and shamt (amount). Simulates barrel shifter behavior.
+
+110 – Popcount (Custom)
+Counts the number of 1’s in A and returns that count in the lower bits of the result. Demonstrates creative use of bit logic.
+
+111 – 2’s Complement (Custom)
+Generates the 2’s complement representation of A (i.e., -A). Output is shown in the lower 4 bits of result.

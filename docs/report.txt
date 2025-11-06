@@ -1,0 +1,37 @@
+Design Assumptions : 
+
+	A and B are treated as 4-bit unsigned inputs.
+
+	Division by zero results in a zero quotient.
+
+	Carry_out applies only to addition and subtraction; pulses high briefly to indicate overflow or borrow.
+
+	The top-level module does not perform any arithmetic internally; all logic resides in submodules.
+	
+---------------------------------------------------------------------------------------------
+
+Description of Approach : 
+
+	Each arithmetic or logical operation is designed as a separate Verilog module to ensure modularity and easy testing. The top-level alu_top.v connects all modules and selects the output based on the 3-bit opcode.
+
+	The adder uses a carry-lookahead architecture for faster propagation. Subtraction is implemented using the same adder by inverting B and adding 1. The multiplier and divider are combinational, giving single-step outputs without clocks. Logical and shift operations are compact modules for clarity.
+
+	Two creative features were added: a popcount module and a 2’s complement generator. The popcount counts the number of 1s in A, and the 2’s complement module provides the signed negative of A. Both enhance the ALU’s capability beyond basic operations.
+
+	The carry_out flag is designed to pulse briefly after each arithmetic operation. This keeps it clean and avoids it staying high unintentionally between operations.
+
+---------------------------------------------------------------------------------------------
+
+Key Learning Outcomes :
+
+	Learned how to build modular hardware blocks and connect them hierarchically.
+
+	Understood carry and overflow behavior in unsigned arithmetic.
+
+	Gained experience using CLA adders for efficient design.
+
+	Learned how to integrate and test custom modules inside a unified ALU framework.
+
+	Practiced using Vivado for synthesis, placement, routing, and waveform analysis.
+
+	Learned how to debug and verify combinational logic through structured simulation.
